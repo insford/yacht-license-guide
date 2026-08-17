@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -2775,10 +2775,8 @@
     // 2. Dark / Light Theme Manager
     // ==========================================
     const themeToggleBtn = document.getElementById('themeToggleBtn');
-    const themeLabel = document.getElementById('themeLabel');
-    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-
-    const savedTheme = localStorage.getItem('yacht_theme') || (prefersDarkScheme.matches ? 'dark' : 'light');
+    // Check saved theme or default to dark (default: dark)
+    const savedTheme = localStorage.getItem('yacht_theme') || 'dark';
     setTheme(savedTheme);
 
     function setTheme(theme) {
